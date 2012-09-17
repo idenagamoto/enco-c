@@ -18,6 +18,8 @@ void EncogHashPut(ENCOG_HASH *hashTable, char *key, void *obj)
 	int hashCode;
 	ENCOG_HASH_NODE *newNode,*current, *prev;
 
+	prev = NULL;
+
 	key2 = strdup(key);
 	if( hashTable->ignoreCase ) 
 	{
@@ -44,7 +46,7 @@ void EncogHashPut(ENCOG_HASH *hashTable, char *key, void *obj)
 		newNode->next = current;
 		hashTable->table[hashCode] = newNode;
 	}
-	else
+	else if( prev!=NULL )
 	{
 		newNode->next = prev->next;
 		prev->next = newNode;
@@ -106,7 +108,7 @@ void EncogHashDump(ENCOG_HASH *hashTable)
 
 			while(current)
 			{
-				printf("%s = %s\n",current->key,current->value);
+				printf("%s = %s\n", current->key, (char*)current->value);
 				current = current->next;
 			}
 		}

@@ -213,9 +213,8 @@ ENCOG_DATA *EncogDataEGBLoad(char *f)
 	fseek(fp,0,SEEK_END);
 	s = ftell(fp);
 	fseek(fp,0,SEEK_SET);
-	fread(&header,sizeof(EGB_HEADER),1,fp);
-	if( memcmp(HEADER,header.ident,8) )
-	{
+
+	if( (fread(&header,sizeof(EGB_HEADER),1,fp) != 1) || memcmp(HEADER,header.ident,8) ) {
 		EncogErrorSet( ENCOG_ERROR_INVALID_EGB_FILE );
 		EncogErrorSetArg(f);
 		fclose(fp);
@@ -231,7 +230,14 @@ ENCOG_DATA *EncogDataEGBLoad(char *f)
 	ptr = result->data;
 	for(i=0;i<records;i++) {
 		k=0;
-		fread(record,sizeof(double),recordSize,fp);
+
+		if( fread(record,sizeof(double),recordSize,fp) != recordSize ) {
+			EncogErrorSet( ENCOG_ERROR_INVALID_EGB_FILE );
+			EncogErrorSetArg(f);
+			fclose(fp);
+			return NULL;		
+		}
+
 		for(j=0;j<result->inputCount;j++) {
 			d = record[k++];
 			*(ptr++) = (REAL)d;

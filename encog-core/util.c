@@ -129,6 +129,7 @@ char * dtoa(char *s, double n, int maxDec)
     double percision, weight;
 	int neg;
 
+    m1 = 1;
     percision = pow(10.0,-maxDec);
 
     // handle special cases
@@ -228,7 +229,7 @@ void EncogStrCatChar(char *base, char ch, size_t len)
 
 void EncogStrCatStr(char *base, char *str, size_t len )
 {
-    strncat(base,str,len);
+    strncat(base,str,len-1);
 }
 
 void EncogStrCatDouble(char *base, double d, int decimals,size_t len)
@@ -316,7 +317,7 @@ unsigned long EncogUtilHash(unsigned char *str)
         unsigned long hash = 5381;
         int c;
 
-        while (c = *(str++) )
+        while ( (c = (*(str++))) )
 	{
             hash = ((hash << 5) + hash) + c; /* hash * 33 + c */
 	}

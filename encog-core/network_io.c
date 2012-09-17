@@ -20,7 +20,10 @@ static REAL *_ParseLargeDoubleList(_PARSED_NETWORK *parse,char *firstline, INT *
 	REAL *dptr;
 
 	if( firstline[0]=='#' && firstline[1]=='#' ) {
-		fgets(parse->line,SIZE_MEGABYTE,parse->fp);
+		if( fgets(parse->line,SIZE_MEGABYTE,parse->fp) == NULL ) {
+			*(parse->line) = 0;
+		}
+
 		/* first, strip the length off the end */
 		ptr = parse->line+strlen(parse->line)-1;
 		while(*(ptr-1)!='#' && ptr>firstline ) {
@@ -73,7 +76,9 @@ static int _CheckNetwork(FILE *fp)
 	char line[MAX_STR];
 	char arg[MAX_STR];
 
-	fgets(line,sizeof(line),fp);
+	if( fgets(line,sizeof(line),fp)==NULL ) {
+		*line = 0;
+	}
 
 	index = 0;
 
